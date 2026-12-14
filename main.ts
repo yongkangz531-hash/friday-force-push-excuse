@@ -22,6 +22,13 @@ if (entry.length < 1 || entry.length > 200) {
 if (entry !== entry.trim() || /[\r\n]/.test(entry)) {
   throw new Error("entry must be a single unpadded line");
 }
+// The brief's first measure: Friday, the force-push and main must all
+// be recognisable in the line, so refuse an edit that drops any.
+for (const term of ["Friday", "force-push", "main"]) {
+  if (!entry.includes(term)) {
+    throw new Error(`entry must mention ${term}`);
+  }
+}
 
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(out, { recursive: true });
